@@ -1,0 +1,27 @@
+<?php
+
+namespace {{ namespace }};
+
+use Schemar\Orm\Model\AbstractModel;
+
+/**
+ * AUTO-GENERATED FILE
+ * DO NOT EDIT MANUALLY
+ */
+class {{ base }} extends AbstractModel
+{
+    protected static string $table = '{{ table.name }}';
+
+{% for column in table.columns %}
+    public {{ types.php(column.type, column.nullable) }} ${{ column.name }};
+{% endfor %}
+
+{% for relation in table.relations %}
+    public function {{ relation.name }}()
+    {
+        // {{ relation.type }} {{ relation.targetModel }}
+        // runtime será implementado depois
+    }
+{% endfor %}
+
+}

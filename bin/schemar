@@ -1,0 +1,41 @@
+#!/usr/bin/env php
+<?php
+
+require __DIR__ . '/../vendor/autoload.php';
+
+use Schemar\Config\Config;
+use Schemar\Orm\Database\ConnectionFactory;
+use Schemar\Orm\Support\Guard;
+use Schemar\Introspector\MysqlIntrospector;
+use Schemar\Generator\ModelGenerator;
+use Schemar\Generator\RelationGenerator;
+use Schemar\Generator\Writer;
+
+$command = $argv[1] ?? null;
+
+if ($command !== 'generate') {
+    echo "Usage: schemar generate\n";
+    exit(1);
+}
+
+$config = new Config('schemar.yml');
+
+$pdo = ConnectionFactory::make($config->database());
+$guard = new Guard($config->guard());
+
+$introspector = new MysqlIntrospector($pdo, $guard);
+$tables = $introspector->tables();
+
+$relationGenerator = new RelationGenerator();
+$tables = $relationGenerator->generate($tables);
+
+$generator = new ModelGenerator(
+    outputDir: 'src/Models',
+    namespace: 'App\Models',
+    baseSuffix: $config->baseClassSuffix(),
+    writer: new Writer()
+);
+
+$generator->generate($tables);
+
+echo "✔ Schemar: models generated\n";

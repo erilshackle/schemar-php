@@ -1,0 +1,24 @@
+{
+    "name": "eril/schemar",
+    "description": "Um ORM minimalista, schema-first, com models gerados automaticamente a partir do banco, contendo propriedades tipadas e métodos de relacionamento reais.",
+    "type": "library",
+    "license": "MIT",
+    "autoload": {
+        "psr-4": {
+            "Schemar\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "Eril Shackle",
+            "email": "erilandocarvalho@gmail.com"
+        }
+    ],
+    "bin": [
+        "bin/schemar"
+    ],
+    "require": {
+        "symfony/yaml": "^7.4",
+        "twig/twig": "^3.23"
+    }
+}
